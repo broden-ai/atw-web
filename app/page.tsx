@@ -20,7 +20,7 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-forest text-forest-pale">
-        <Container className="relative grid items-center gap-10 py-20 md:grid-cols-[1.6fr_1fr] md:py-28">
+        <Container className="relative grid items-center gap-10 py-16 md:grid-cols-[1.6fr_1fr] md:py-20">
           <div>
             <p className="eyebrow eyebrow-on-dark mb-4">UK growth for Irish B2B firms</p>
             <h1 className="text-[2.6rem] font-extrabold leading-[1.04] text-paper sm:text-6xl md:text-[4.25rem]">
@@ -45,7 +45,7 @@ export default function Home() {
       </section>
 
       {/* Opener */}
-      <Section tone="paper" className="!py-14 md:!py-16">
+      <Section tone="paper" className="!py-10 md:!py-12">
         <p className="max-w-4xl font-heading text-2xl font-bold leading-snug text-ink md:text-[2rem]">{HOME.opener}</p>
       </Section>
 
@@ -148,7 +148,7 @@ export default function Home() {
       {track.length > 0 && (
       <Section tone="paper">
         <Eyebrow>Track record</Eyebrow>
-        <H2>It has been done before.</H2>
+        <H2>We've done this before.</H2>
         <ul className="mt-10 grid gap-5 md:grid-cols-3">
           {track.map((t) => (
             <li key={t.client}>

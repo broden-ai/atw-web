@@ -12,9 +12,9 @@ export const HOME = {
   standfirst:
     "Two senior Irish operators run your UK sales and marketing for six months, hire and train your first UK salesperson, then hand over.",
   forWho:
-    "For owners and MDs of Irish B2B firms who sell in the UK but have no one senior winning new UK business.",
+    "For owners and MDs of Irish B2B firms who already sell in the UK, but have no one senior winning new business there.",
   opener:
-    "There are more Irish companies in the UK than almost any Irish MD realises, and almost none of them are known.",
+    "There are more Irish companies in the UK than most Irish MDs realise. Almost none of them are known.",
 };
 
 export const CHOICE = {
@@ -40,7 +40,7 @@ export const COST = {
   title: "What it costs",
   line: "Two senior people, sales and marketing, for less than the first-year cost of one senior UK hire.",
   points: [
-    "Start with the UK Readiness Check, a short fixed-fee review priced on its own. Stopping after it is a real option.",
+    "Start with the UK Readiness Check, a short review with its own fixed fee. You can stop after it.",
     "Then six months, front-loaded: more of our time in months 1 to 3, less in months 4 to 6.",
     "We'll take you through the price on the free UK Readiness Review call.",
   ],
@@ -55,19 +55,19 @@ export const TRACK_RECORD: (Confirmable & { headline: string; client: string; li
   {
     headline: "From zero",
     client: "Streem",
-    line: "Australian platform launched in the UK, winning Schroders, AutoTrader and Chelsea FC.",
+    line: "Launched an Australian platform in the UK from scratch, winning Schroders, AutoTrader and Chelsea FC.",
     confirm: "Streem's permission to be named",
   },
   {
     headline: "£2.2m",
     client: "CARMA",
-    line: "UK pipeline in five months, tested before the firm invested. First deal closed.",
+    line: "UK pipeline built in five months, tested before the firm committed. First deal closed.",
     confirm: "CARMA's permission to be named with figures",
   },
   {
     headline: "3 clients",
     client: "Let's Talk Talent",
-    line: "UK firm taken into the UAE, reusing three-quarters of its UK material. 19 sales opportunities and three clients in nine months.",
+    line: "Took a UK firm into the UAE, reusing three-quarters of its UK material: 19 sales opportunities and three clients in nine months.",
     confirm: "LTT's permission to be named with figures",
   },
 ];
@@ -84,9 +84,9 @@ export const KEY_GAP_FIGURE = {
 /* ------------------------------------------------------------------ */
 
 export const HOW = {
-  intro: "Your UK commercial engine, built by people who've done it here, for less than the cost of your first senior UK hire.",
+  intro: "A UK sales and marketing engine, built by people who've done it in London, for less than your first senior UK hire.",
   proposition:
-    "We give Irish B2B companies a senior UK commercial function (brand, demand and sales) without the cost and risk of building one from scratch. We adapt what already works in Ireland for UK buyers, build the awareness that gets you onto UK shortlists, and put in place the sales process and people that turn that attention into revenue. Then we step back.",
+    "We give Irish B2B firms a senior UK commercial team (brand, demand and sales) without the cost and risk of building one from scratch. We adapt what already works in Ireland for UK buyers, get you known and onto UK shortlists, and put in the sales process and people that turn that attention into revenue. Then we step back.",
 };
 
 export const FUNNEL = [
@@ -121,22 +121,22 @@ export const STEPS_FULL: (Confirmable & { title: string; when?: string; body: st
   {
     title: "UK Readiness Check",
     when: "2 to 3 weeks",
-    body: "A short fixed-fee review. It scores your proposition, assets, proof and sales set-up for the UK, and produces a reuse, adapt and build map plus a six-month plan.",
+    body: "A short, fixed-fee review of your proposition, materials, proof and sales set-up for the UK. You get a map of what to reuse, adapt and build, and a six-month plan.",
   },
   {
     title: "Build",
     when: "Months 1 to 3",
-    body: "UK positioning and messaging, adapting your existing assets, first campaigns, sales process and qualification.",
+    body: "UK positioning and messaging, your existing materials adapted, first campaigns, and a sales process with clear qualification.",
   },
   {
     title: "Run and hire",
     when: "Months 4 to 6",
-    body: "Campaigns live, first UK case stories captured, and your first UK sales hire recruited against the playbook.",
+    body: "Campaigns running, first UK case stories captured, and your first UK salesperson hired against the playbook.",
   },
   {
     title: "Step back",
     when: "Month 6 onwards",
-    body: "Handover to your in-house team, with optional light-touch advice afterwards.",
+    body: "We hand over to your in-house team, with light-touch advice afterwards if you want it.",
   },
 ];
 
@@ -144,15 +144,15 @@ export const PRICE = {
   rate: "Six months, front-loaded: more of our time in months 1 to 3, less in months 4 to 6.",
   total: "Less than the first-year cost of one senior UK hire.",
   promise:
-    "First qualified UK sales meetings, with people who fit your target profile, by month 3. We don't guarantee customers.",
-  check: "The check is priced separately, so stopping after it is a real option.",
+    "Your first qualified UK sales meetings, with people who fit your target profile, by month 3. We don't promise customers, and we'll be straight with you about that.",
+  check: "The Readiness Check is priced on its own, so you can stop after it.",
 };
 
 export const NOT_REPLACE =
-  "You will still need at least one UK salesperson in time. We make sure they're hired into a working process, with pipeline already there.";
+  "In time you'll still need at least one UK salesperson. We make sure they join a working process, with pipeline already in place.";
 
 export const DIFFERENTIATOR =
-  "We build the structure and strategy, then step back. Fixed scope and a handover, with no agency lock-in.";
+  "We build the structure and strategy, hand it over, and step back. Fixed scope, no agency lock-in.";
 
 /* ------------------------------------------------------------------ */
 /* Why the UK                                                           */
@@ -160,7 +160,7 @@ export const DIFFERENTIATOR =
 
 export const WHY = {
   intro:
-    "Irish firms are committed to the UK, they name marketing and sales as their biggest gap, and the Irish market never required them to build a scalable demand engine.",
+    "Irish firms are committed to the UK. They name marketing and sales as their biggest gap. And the Irish market never asked them to build a demand engine that scales.",
   arguments: [
     {
       title: "A committed, spending market",
@@ -173,12 +173,12 @@ export const WHY = {
       body: "of founders of Irish scaling firms cite marketing and sales as their number one skills gap. That is more than 2.5 times the next item.",
     },
     {
-      title: "The machine was never required",
+      title: "Ireland never needed the machine",
       big: "27x",
-      body: "Irish adspend is about 27 times smaller than the UK's, against an economy about 10 times smaller. Nobody builds a scalable demand engine for a market you can cover with a spreadsheet.",
+      body: "Irish adspend is about 27 times smaller than the UK's, in an economy about 10 times smaller. Nobody builds a demand engine for a market they can cover with a spreadsheet.",
     },
     {
-      title: "Traction without exposure",
+      title: "Selling there, but not known",
       big: "€73bn",
       body: "of Irish exports reach the UK each year, yet very few Irish brands are known there. That makes sense in commodity food. It doesn't in B2B software and services.",
     },
@@ -254,15 +254,15 @@ export const FIGURES_NOTE =
 
 export const FIT = {
   profile:
-    "An Irish-owned B2B firm with 20 to 200 staff that already sells into the UK, has one or two UK sites and up to five UK staff, and has stalled there.",
+    "Irish-owned B2B firms with 20 to 200 staff. You already sell into the UK, with one or two UK sites and up to five people there, but growth has stalled.",
   sectors:
     "B2B SaaS, data, fintech and regtech, martech and adtech, healthtech selling to the NHS, and B2B professional and technical services.",
   moments: [
-    "You make your first UK commercial hire.",
-    "You raise funding with UK or international expansion named.",
-    "You open a UK office or buy a small UK company.",
-    "You join an Enterprise Ireland trade mission.",
-    "Your UK operation has been flat for a second year.",
+    "You're about to make your first UK commercial hire.",
+    "You've raised funding with UK or international expansion in the plan.",
+    "You're opening a UK office or buying a small UK company.",
+    "You're joining an Enterprise Ireland trade mission.",
+    "Your UK business has been flat for two years running.",
   ],
 };
 
@@ -271,14 +271,14 @@ export const FIT = {
 /* ------------------------------------------------------------------ */
 
 export const ABOUT = {
-  intro: "ATW is two Irish operators who have spent their careers building commercial teams in London.",
+  intro: "Two Irish operators who have spent their careers building commercial teams in London.",
   /** Draft, written for LinkedIn. Needs JP's sign-off before launch. */
   aboutText:
     "Across the Water helps Irish B2B software and services companies turn a UK foothold into a working UK commercial engine. Most Irish firms already sell into the UK, but few are known there. We build the brand, demand and sales process that gets you onto UK shortlists, run it with you until it's producing meetings, help you hire the people to keep it going, and then step back. You get two senior operators who have built commercial teams in London (Ocado, TalkTalk, IBM, Getty Images, Kantar), for less than the cost of your first senior UK hire. We start with a UK Readiness Check, a short fixed-fee review of where you stand and what it would take.",
   together:
-    "Two Irish operators who met through The Founders Network, one owning the top of the funnel and the other the bottom. JP's work brings overseas firms into the UK (Streem from Australia, CARMA from Dubai). Patrick's takes UK businesses out to new markets. Together that covers both directions across a border.",
+    "We met through The Founders Network. Patrick owns the top of the funnel and JP the bottom. JP brings overseas firms into the UK (Streem from Australia, CARMA from Dubai); Patrick takes UK businesses out to new markets. Between us, we've worked both directions across a border.",
   irish:
-    "We're Irish. We've each spent twenty-plus years getting things sold in the UK. We know the gap between how you pitch in Dublin and how you have to pitch in Birmingham, because we've been on both sides of it.",
+    "We're Irish, and we've each spent more than twenty years selling in the UK. We know the gap between how you pitch in Dublin and how you need to pitch in Birmingham, because we've been on both sides of it.",
 };
 
 export const PATRICK = {
@@ -321,63 +321,81 @@ export const JP = {
 /* ------------------------------------------------------------------ */
 
 export const PROOF_INTRO =
-  "There is no joint ATW client story yet, so this is each partner's own work. The B2B stories come first; the big consumer brands show scale.";
+  "Work we've each led: overseas firms launched into the UK, UK firms taken into new markets, and some of the UK's best-known consumer brands.";
+
+export const PROOF_STATS: (Confirmable & { big: string; line: string })[] = [
+  { big: "£2.2m", line: "UK pipeline for CARMA in five months", confirm: "CARMA's permission to be named with figures" },
+  { big: "5x", line: "teachers supported by TeachBack in under a year", confirm: "TeachBack's OK to publish" },
+  { big: "3 clients", line: "and 19 sales opportunities for LTT in the UAE in nine months", confirm: "LTT's permission to be named with figures" },
+  { big: "10% to 50%", line: "online share of TalkTalk group sales", confirm: "TalkTalk figure: 10% to 50% of group sales, or 75% with 36% lower cost" },
+];
 
 export const CASES: (Confirmable & {
   title: string;
+  client: string;
   who: "Patrick" | "JP";
-  problem?: string;
+  headline?: string;
   action: string;
   result?: string;
 })[] = [
   {
-    title: "Let's Talk Talent: UK growth, then the UAE",
+    client: "CARMA",
+    title: "Tested before the firm invested",
+    who: "JP",
+    headline: "£2.2m",
+    action: "Built UK pipeline for CARMA, proving the market before the firm committed to it.",
+    result: "£2.2m of UK pipeline in five months, and the first deal closed.",
+    confirm: "CARMA's permission to be named with figures",
+  },
+  {
+    client: "Streem",
+    title: "Launched in the UK from zero",
+    who: "JP",
+    headline: "From zero",
+    action: "Launched an Australian platform in the UK with no existing customers.",
+    result: "Won Schroders, AutoTrader and Chelsea FC.",
+    confirm: "Streem's permission to be named",
+  },
+  {
+    client: "Let's Talk Talent",
+    title: "UK growth, then the UAE",
     who: "Patrick",
+    headline: "+20%",
     action:
-      "Realigned the marketing proposition with business goals, focused spend on channels that reach ideal customers, and replaced agency resource. Then launched in the UAE, reusing 32 of its 42 UK content assets.",
+      "Realigned the marketing proposition with business goals, focused spend on the channels that reach ideal customers, and replaced agency resource. Then launched in the UAE, reusing 32 of its 42 UK content assets.",
     result:
       "UK revenue grew 20%. The UAE launch produced 19 sales opportunities and 3 clients in nine months, despite two to three months of lockdown.",
     confirm: "LTT's permission to be named with figures",
   },
   {
-    title: "TeachBack: one proposition, many markets",
+    client: "TeachBack",
+    title: "One proposition, many markets",
     who: "Patrick",
+    headline: "5x",
     action: "Built the marketing to bring UK teachers home from international schools across MENA and APAC.",
     result: "Teachers supported grew fivefold in under a year.",
     confirm: "TeachBack's OK to publish",
   },
   {
-    title: "Streem: launched in the UK from zero",
-    who: "JP",
-    action: "Launched an Australian platform in the UK from zero.",
-    result: "Won Schroders, AutoTrader and Chelsea FC.",
-    confirm: "Streem's permission to be named",
+    client: "TalkTalk",
+    title: "Performance marketing at scale",
+    who: "Patrick",
+    action: "Ran performance marketing for a £1.3bn UK consumer business, on the senior management team.",
+    result: "Helped grow online from 10% to 50% of group sales.",
+    confirm: "TalkTalk figure: 10% to 50% of group sales, or 75% with 36% lower cost",
   },
   {
-    title: "CARMA: tested before the firm invested",
-    who: "JP",
-    action: "Built UK pipeline for CARMA, tested before the firm invested.",
-    result: "£2.2m of UK pipeline in five months, with the first deal closed.",
-    confirm: "CARMA's permission to be named with figures",
-  },
-  {
-    title: "William Hill: backing a US team from London",
+    client: "William Hill",
+    title: "Backing a US launch from London",
     who: "Patrick",
     action:
       "As US states opened to sports betting, supported the new US team from London with playbooks, CRM, analytics and campaign support.",
   },
   {
-    title: "TalkTalk: the UK credential",
+    client: "IxDF",
+    title: "Build the function, then fill it",
     who: "Patrick",
-    action: "Ran performance marketing for a £1.3bn UK consumer business.",
-    result: "Helped grow online from 10% to 50% of group sales.",
-    confirm: "TalkTalk figure: 10% to 50% of group sales, or 75% with 36% lower cost",
-  },
-  {
-    title: "IxDF: build the function, then fill it",
-    who: "Patrick",
-    action: "Set the global growth strategy with the founders.",
-    result: "Then hired specialists to run it.",
+    action: "Set the global growth strategy with the founders, then hired the specialists to run it.",
   },
 ];
 

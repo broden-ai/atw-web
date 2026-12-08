@@ -64,7 +64,7 @@ export default function WhyTheUk() {
 
       <Section tone="white">
         <Eyebrow>Is this you?</Eyebrow>
-        <H2>Who we work with</H2>
+        <H2>Built for Irish B2B firms already selling in the UK</H2>
         <div className="mt-8 grid gap-10 md:grid-cols-2">
           <div className="text-lg">
             <p>{FIT.profile}</p>
@@ -73,7 +73,7 @@ export default function WhyTheUk() {
             </p>
           </div>
           <div>
-            <h3 className="text-xl font-bold">Moments when firms are ready</h3>
+            <h3 className="text-xl font-bold">Good times to talk to us</h3>
             <ul className="mt-3 space-y-2 text-lg">
               {FIT.moments.map((m) => (
                 <li key={m} className="flex gap-3">

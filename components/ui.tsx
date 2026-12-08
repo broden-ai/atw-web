@@ -27,7 +27,7 @@ export function Section({
   id?: string;
 }) {
   return (
-    <section id={id} className={`${toneClass[tone]} py-16 md:py-24 ${className}`}>
+    <section id={id} className={`${toneClass[tone]} py-12 md:py-16 ${className}`}>
       <Container>{children}</Container>
     </section>
   );
@@ -71,7 +71,7 @@ export function Button({
 /** Interior page header: the green band with eyebrow, H1 and standfirst. */
 export function PageHero({ eyebrow, title, children }: { eyebrow: string; title: ReactNode; children?: ReactNode }) {
   return (
-    <section className="bg-forest py-16 text-forest-pale md:py-20">
+    <section className="bg-forest py-12 text-forest-pale md:py-16">
       <Container>
         <Eyebrow onDark>{eyebrow}</Eyebrow>
         <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.08] text-paper md:text-[3.25rem]">{title}</h1>
@@ -84,7 +84,7 @@ export function PageHero({ eyebrow, title, children }: { eyebrow: string; title:
 /** The one-pager footer, as a band before the site footer on every page. */
 export function CtaBand() {
   return (
-    <section className="border-t border-stone bg-forest-pale py-14 text-ink md:py-16">
+    <section className="border-t border-stone bg-forest-pale py-10 text-ink md:py-12">
       <Container className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="font-heading text-2xl font-bold text-ink md:text-3xl">{CTA.title}</p>
@@ -120,12 +120,23 @@ export function Confirm({
       </span>
     );
   }
-  return (
-    <div className="relative rounded-xl border-2 border-dashed border-[#b26a00] bg-[#fff6e5]/60 p-1">
-      <p className="px-3 pt-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#6b3f00]">
-        To confirm before launch: {note}
+  if (!children) {
+    return (
+      <p className="rounded-lg border border-dashed border-[#b26a00] bg-[#fff6e5] px-3 py-2 text-sm text-[#6b3f00]">
+        <strong>To confirm before launch:</strong> {note}
       </p>
-      {children && <div className="p-2">{children}</div>}
+    );
+  }
+  // Preview only: a light dashed outline and a small tag, so the content still reads as it will live.
+  return (
+    <div className="relative h-full rounded-2xl outline-2 outline-offset-4 outline-dashed outline-[#b26a00]/50">
+      <p
+        title={`To confirm before launch: ${note}`}
+        className="absolute -top-3 right-4 z-10 max-w-[85%] truncate rounded-full bg-[#fff6e5] px-2.5 py-0.5 text-[0.7rem] font-semibold text-[#6b3f00] ring-1 ring-[#b26a00]/40"
+      >
+        To confirm: {note}
+      </p>
+      {children}
     </div>
   );
 }

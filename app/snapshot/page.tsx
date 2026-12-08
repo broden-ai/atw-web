@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function Snapshot() {
   return (
     <>
-      <section className="bg-forest py-14 text-forest-pale md:py-20">
+      <section className="bg-forest py-12 text-forest-pale md:py-16">
         <Container className="grid items-start gap-10 lg:grid-cols-[1fr_minmax(0,30rem)] lg:gap-14">
           <div className="lg:pt-6">
             <Eyebrow onDark>Free UK Snapshot</Eyebrow>
