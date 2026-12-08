@@ -1,6 +1,6 @@
 /**
- * UK Market Check requests. Checks the form, then forwards it to the n8n
- * workflow "ATW - Market Check website form to ATW tab", which appends a row
+ * UK Snapshot requests. Checks the form, then forwards it to the n8n
+ * workflow "ATW - UK Snapshot website form to ATW tab", which appends a row
  * to the ATW tab of the "broden.ai Snapshot queue" sheet. The "ATW report
  * queue" scheduled task builds the draft report from there.
  *

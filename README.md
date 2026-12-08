@@ -29,7 +29,7 @@ Harbour blue is for the logo, large shapes and UK-side charts only, never small 
 
 | Form | Route | Goes to |
 | --- | --- | --- |
-| Free UK Snapshot (`/snapshot`) | `app/api/snapshot` | n8n workflow "ATW - Market Check website form to ATW tab", which appends to the ATW tab of the "broden.ai Snapshot queue" sheet. The "ATW report queue" scheduled task drafts the report from Ready rows. |
+| Free UK Snapshot (`/snapshot`) | `app/api/snapshot` | n8n workflow "ATW - UK Snapshot website form to ATW tab", which appends to the ATW tab of the "broden.ai Snapshot queue" sheet. The "ATW report queue" scheduled task drafts the report from Ready rows. |
 | Contact (`/contact`) | `app/api/contact` | Email via Resend |
 
 Both have a honeypot field (`company_fax`) and optional Cloudflare Turnstile.
