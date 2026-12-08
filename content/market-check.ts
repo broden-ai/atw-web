@@ -8,7 +8,12 @@
 export const MC_HERO = {
   title: "See your firm the way a UK buyer does.",
   standfirst:
-    "A free UK Snapshot for Irish B2B firms. We look at what a UK buyer, and the AI assistants they now ask, find when they look you up, side by side with what they find in Ireland.",
+    "Free for Irish B2B firms. See what UK buyers find when they look you up, and what AI assistants tell them about you. Side by side with Ireland.",
+  highlights: [
+    { title: "Who AI names instead of you", body: "The firms UK buyers hear about when they ask ChatGPT and others who to call." },
+    { title: "Where your UK story falls short", body: "Your website, LinkedIn and proof, as a UK buyer sees them." },
+    { title: "What to fix first", body: "The three changes to make first, in order." },
+  ],
 };
 
 export const MC_INTRO =

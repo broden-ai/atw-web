@@ -55,7 +55,7 @@ export function Field({
 }
 
 /** Hidden from people, tempting to bots. Any value means spam. */
-function Honeypot() {
+export function Honeypot() {
   return (
     <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
       <label htmlFor="company_fax">Company fax</label>
@@ -64,7 +64,7 @@ function Honeypot() {
   );
 }
 
-function Turnstile() {
+export function Turnstile() {
   if (!SITE_KEY) return null;
   return (
     <>

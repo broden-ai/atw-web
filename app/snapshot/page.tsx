@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { PageHero, Section, Eyebrow, H2, Confirm, Button } from "@/components/ui";
-import { AjaxForm, Field } from "@/components/forms";
+import { Container, Section, Eyebrow, H2, Confirm, Button } from "@/components/ui";
+import { SnapshotForm } from "@/components/SnapshotForm";
 import { BOOK_HREF } from "@/content/site";
 import { MC_HERO, MC_INTRO, MC_CHECKS, MC_GETS, MC_EXAMPLE, MC_STEPS } from "@/content/market-check";
 
@@ -13,14 +12,33 @@ export const metadata: Metadata = {
 export default function Snapshot() {
   return (
     <>
-      <PageHero eyebrow="Free UK Snapshot" title={MC_HERO.title}>
-        <p>{MC_HERO.standfirst}</p>
-        <p className="mt-6">
-          <a href="#request" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-paper px-6 py-3 font-semibold text-forest hover:bg-white">
-            Request your free Snapshot <span aria-hidden="true">→</span>
-          </a>
-        </p>
-      </PageHero>
+      <section className="bg-forest py-14 text-forest-pale md:py-20">
+        <Container className="grid items-start gap-10 lg:grid-cols-[1fr_minmax(0,30rem)] lg:gap-14">
+          <div className="lg:pt-6">
+            <Eyebrow onDark>Free UK Snapshot</Eyebrow>
+            <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.08] text-paper md:text-[3.25rem]">{MC_HERO.title}</h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed md:text-xl">{MC_HERO.standfirst}</p>
+            <ul className="mt-10 space-y-6">
+              {MC_HERO.highlights.map((h) => (
+                <li key={h.title} className="flex gap-4">
+                  <span aria-hidden="true" className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-forest-pale" />
+                  <div>
+                    <p className="font-heading text-lg font-bold text-paper">{h.title}</p>
+                    <p className="mt-1">{h.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div id="request" className="scroll-mt-6 rounded-2xl bg-white p-6 text-body shadow-xl md:p-8">
+            <h2 className="text-2xl font-bold text-ink">Request your free Snapshot</h2>
+            <p className="mt-1 text-slate">Three quick steps. We review each request before anything is sent.</p>
+            <div className="mt-6">
+              <SnapshotForm bookHref={BOOK_HREF} />
+            </div>
+          </div>
+        </Container>
+      </section>
 
       <Section tone="white">
         <p className="max-w-3xl font-heading text-2xl font-bold leading-snug text-ink">{MC_INTRO}</p>
@@ -71,98 +89,24 @@ export default function Snapshot() {
         </div>
       </Section>
 
-      <Section tone="paper">
-        <div className="grid gap-12 md:grid-cols-[1.25fr_1fr]">
-          <div id="request" className="scroll-mt-6 rounded-2xl border border-stone bg-white p-6 md:p-8">
-            <h2 className="text-2xl font-bold">Request your UK Snapshot</h2>
-            <p className="mt-2 text-slate">It takes about two minutes. We review each request before anything is sent.</p>
-            <div className="mt-6">
-              <AjaxForm
-                endpoint="/api/snapshot"
-                submitLabel="Request my UK Snapshot"
-                success={
-                  <>
-                    <p className="font-heading text-xl font-bold">Thank you. Your request is in.</p>
-                    <p className="mt-2">
-                      We&apos;ll review it and be in touch by email. If you&apos;d rather talk first,{" "}
-                      <Link className="link" href={BOOK_HREF}>
-                        book a free 30-minute call
-                      </Link>
-                      .
-                    </p>
-                  </>
-                }
-              >
-                <fieldset className="space-y-5">
-                  <legend className="eyebrow mb-1">About you</legend>
-                  <Field label="First name" name="first_name" required autoComplete="given-name" />
-                  <Field label="Work email" name="email" type="email" required autoComplete="email" />
-                  <Field label="Company name" name="company" required autoComplete="organization" />
-                  <Field label="Company website" name="website" required hint="Your main (Irish) website." autoComplete="url" />
-                  <Field
-                    label="Your LinkedIn profile"
-                    name="linkedin_1"
-                    type="url"
-                    required
-                    hint="For example https://www.linkedin.com/in/your-name"
-                  />
-                </fieldset>
-                <fieldset className="space-y-5 border-t border-stone pt-6">
-                  <legend className="eyebrow mb-1">About your UK plans</legend>
-                  <Field label="What you sell" name="what_you_sell" textarea hint="In a sentence or two." />
-                  <Field label="Who you most want to win in the UK" name="customer" textarea hint="The kind of customer, sector or role." />
-                  <Field label="Where in the UK you want to win" name="where_to_win" hint="Regions, sectors or both." />
-                  <Field label="Your main goal for the UK in the next 12 months" name="main_goal" />
-                  <Field label="UK plans and timing" name="uk_plans" textarea hint="Hires, an office, funding, a trade mission: anything planned." />
-                  <Field
-                    label="Other senior colleagues on LinkedIn"
-                    name="linkedin_2"
-                    type="url"
-                    hint="Up to three more profiles: your CEO, sales or marketing lead."
-                  />
-                  <input
-                    name="linkedin_3"
-                    type="url"
-                    aria-label="Another LinkedIn profile (optional)"
-                    className="block min-h-11 w-full rounded-lg border-2 border-slate/40 bg-white px-3 py-2 text-ink"
-                  />
-                  <input
-                    name="linkedin_4"
-                    type="url"
-                    aria-label="Another LinkedIn profile (optional)"
-                    className="block min-h-11 w-full rounded-lg border-2 border-slate/40 bg-white px-3 py-2 text-ink"
-                  />
-                </fieldset>
-                <p className="text-sm text-slate">
-                  We use these details only to prepare your UK Snapshot and contact you about it. See our{" "}
-                  <Link href="/privacy" className="link">
-                    privacy notice
-                  </Link>
-                  .
-                </p>
-              </AjaxForm>
-            </div>
-          </div>
-
-          <div className="space-y-10">
-            <div>
-              <Eyebrow>How it works</Eyebrow>
-              <ol className="space-y-3 text-lg">
-                {MC_STEPS.map((s, i) => (
-                  <li key={s} className="flex gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-forest text-sm font-bold text-paper">
-                      {i + 1}
-                    </span>
-                    <span className="pt-0.5">{s}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </div>
+      <Section tone="white">
+        <Eyebrow>How it works</Eyebrow>
+        <ol className="mt-4 grid gap-5 md:grid-cols-4">
+          {MC_STEPS.map((s, i) => (
+            <li key={s} className="flex gap-3 text-lg">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-forest text-sm font-bold text-paper">
+                {i + 1}
+              </span>
+              <span className="pt-0.5">{s}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-8">
+          <a href="#request" className="link font-semibold">Request your free Snapshot</a>
+        </p>
       </Section>
 
-      <Section tone="white">
+      <Section tone="paper">
         <H2>Rather talk first?</H2>
         <p className="mt-3 max-w-2xl text-lg">
           The UK Readiness Review is a free 30-minute call with both of us. We&apos;ll tell you plainly whether the UK is
