@@ -113,7 +113,7 @@ export default function Home() {
         <H2 className="max-w-3xl">{COST.line}</H2>
         <ul className="mt-8 max-w-3xl space-y-3 text-lg">
           {COST.points.map((pt) => (
-            <li key={pt} className="flex gap-3">
+            <li key={pt} className="flex gap-3 text-pretty">
               <span aria-hidden="true" className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-forest" />
               {pt}
             </li>

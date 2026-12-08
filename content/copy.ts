@@ -40,7 +40,7 @@ export const COST = {
   title: "What it costs",
   line: "Two senior people, sales and marketing, for less than the first-year cost of one senior UK hire.",
   points: [
-    "Start with the UK Readiness Check, a short review with its own fixed fee. You can stop after it.",
+    "Start with the UK Readiness Check, a short fixed-fee review. You can stop there.",
     "Then six months, front-loaded: more of our time in months 1 to 3, less in months 4 to 6.",
     "We'll take you through the price on the free UK Readiness Review call.",
   ],
@@ -317,8 +317,8 @@ export const PROOF_INTRO =
 export const PROOF_STATS: (Confirmable & { big: string; line: string })[] = [
   { big: "£2.2m", line: "UK pipeline for CARMA in five months" },
   { big: "5x", line: "teachers supported by TeachBack in under a year" },
-  { big: "3 clients", line: "and 19 sales opportunities for LTT in the UAE in nine months" },
-  { big: "10% to 50%", line: "online share of TalkTalk group sales" },
+  { big: "20%", line: "increase in UK revenue year on year for Let's Talk Talent" },
+  { big: "50%", line: "of TalkTalk group sales online, up from 10%" },
 ];
 
 export const CASES: (Confirmable & {
