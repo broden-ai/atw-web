@@ -17,18 +17,18 @@ export default function Privacy() {
           <h2>What we collect</h2>
           <p>
             When you use the contact form we collect your name, email, company and message. When you request a UK
-            Market Check we also collect your company website, the LinkedIn profiles you give us, and what you tell us
+            Snapshot we also collect your company website, the LinkedIn profiles you give us, and what you tell us
             about your UK plans.
           </p>
           <h2>Why we use it</h2>
           <ul>
             <li>To reply to your message.</li>
-            <li>To prepare your UK Market Check and contact you about it.</li>
+            <li>To prepare your UK Snapshot and contact you about it.</li>
           </ul>
           <p>We don&apos;t sell your details or add you to a mailing list.</p>
           <h2>Where it goes</h2>
           <p>
-            Contact messages are emailed to us. UK Market Check requests are stored in a private working spreadsheet
+            Contact messages are emailed to us. UK Snapshot requests are stored in a private working spreadsheet
             that only Patrick Lynch and JP Murphy use.
           </p>
           <Confirm note="how long requests are kept" />

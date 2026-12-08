@@ -6,18 +6,18 @@ import { BOOK_HREF } from "@/content/site";
 import { MC_HERO, MC_INTRO, MC_CHECKS, MC_GETS, MC_EXAMPLE, MC_STEPS } from "@/content/market-check";
 
 export const metadata: Metadata = {
-  title: "Free UK Market Check",
-  description: "A free UK Market Check: what UK buyers and AI assistants find when they look up your firm, side by side with Ireland.",
+  title: "Free UK Snapshot",
+  description: "A free UK Snapshot: what UK buyers and AI assistants find when they look up your firm, side by side with Ireland.",
 };
 
 export default function Snapshot() {
   return (
     <>
-      <PageHero eyebrow="Free UK Market Check" title={MC_HERO.title}>
+      <PageHero eyebrow="Free UK Snapshot" title={MC_HERO.title}>
         <p>{MC_HERO.standfirst}</p>
         <p className="mt-6">
           <a href="#request" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-paper px-6 py-3 font-semibold text-forest hover:bg-white">
-            Request your free Market Check <span aria-hidden="true">→</span>
+            Request your free Snapshot <span aria-hidden="true">→</span>
           </a>
         </p>
       </PageHero>
@@ -47,14 +47,14 @@ export default function Snapshot() {
               ))}
             </ul>
             <div className="mt-6">
-              <Confirm note="how long a Market Check takes to arrive" />
+              <Confirm note="how long a Snapshot takes to arrive" />
             </div>
           </div>
         </div>
       </Section>
 
       <Section tone="paper">
-        <Eyebrow>What a recent check found</Eyebrow>
+        <Eyebrow>What a recent Snapshot found</Eyebrow>
         <H2 className="max-w-3xl">Known at home. Barely seen across the water.</H2>
         <p className="mt-4 max-w-3xl text-lg">{MC_EXAMPLE.intro}</p>
         <ul className="mt-8 grid gap-5 md:grid-cols-4">
@@ -74,12 +74,12 @@ export default function Snapshot() {
       <Section tone="paper">
         <div className="grid gap-12 md:grid-cols-[1.25fr_1fr]">
           <div id="request" className="scroll-mt-6 rounded-2xl border border-stone bg-white p-6 md:p-8">
-            <h2 className="text-2xl font-bold">Request your UK Market Check</h2>
+            <h2 className="text-2xl font-bold">Request your UK Snapshot</h2>
             <p className="mt-2 text-slate">It takes about two minutes. We review each request before anything is sent.</p>
             <div className="mt-6">
               <AjaxForm
                 endpoint="/api/snapshot"
-                submitLabel="Request my UK Market Check"
+                submitLabel="Request my UK Snapshot"
                 success={
                   <>
                     <p className="font-heading text-xl font-bold">Thank you. Your request is in.</p>
@@ -134,7 +134,7 @@ export default function Snapshot() {
                   />
                 </fieldset>
                 <p className="text-sm text-slate">
-                  We use these details only to prepare your UK Market Check and contact you about it. See our{" "}
+                  We use these details only to prepare your UK Snapshot and contact you about it. See our{" "}
                   <Link href="/privacy" className="link">
                     privacy notice
                   </Link>

@@ -29,13 +29,13 @@ Harbour blue is for the logo, large shapes and UK-side charts only, never small 
 
 | Form | Route | Goes to |
 | --- | --- | --- |
-| Free UK Market Check (`/snapshot`) | `app/api/snapshot` | n8n workflow "ATW - Market Check website form to ATW tab", which appends to the ATW tab of the "broden.ai Snapshot queue" sheet. The "ATW report queue" scheduled task drafts the report from Ready rows. |
+| Free UK Snapshot (`/snapshot`) | `app/api/snapshot` | n8n workflow "ATW - Market Check website form to ATW tab", which appends to the ATW tab of the "broden.ai Snapshot queue" sheet. The "ATW report queue" scheduled task drafts the report from Ready rows. |
 | Contact (`/contact`) | `app/api/contact` | Email via Resend |
 
 Both have a honeypot field (`company_fax`) and optional Cloudflare Turnstile.
 See `.env.example` for every variable.
 
-A Market Check row is Ready when Company, Irish website and LinkedIn: main
+A Snapshot row is Ready when Company, Irish website and LinkedIn: main
 contact are filled, otherwise Needs attention. Web requests count towards the
 10-row Ready/Processing cap used by the JP intake task.
 

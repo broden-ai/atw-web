@@ -31,7 +31,7 @@ export const NAV = [
   { label: "Why the UK", href: "/why-the-uk" },
   { label: "Proof", href: "/proof" },
   { label: "About", href: "/about" },
-  { label: "Free UK Market Check", href: "/snapshot" },
+  { label: "Free UK Snapshot", href: "/snapshot" },
 ] as const;
 
 export const FOOTER_NAV = [

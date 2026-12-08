@@ -70,11 +70,11 @@ export default function Proof() {
       {preview && (
       <Section tone="paper">
         <Eyebrow>Sample report</Eyebrow>
-        <H2>See a UK Market Check</H2>
+        <H2>See a UK Snapshot</H2>
         <div className="mt-6">
           <Confirm note="TEKenable report cleared for public linking">
             <p className="px-2">
-              Link to the sample UK Market Check (TEKenable) at snapshot.broden.ai/atw/tekenable-yqdewzrm.
+              Link to the sample UK Snapshot (TEKenable) at snapshot.broden.ai/atw/tekenable-yqdewzrm.
             </p>
           </Confirm>
         </div>

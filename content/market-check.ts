@@ -1,5 +1,5 @@
 /**
- * Copy for the free UK Market Check page (/snapshot), written from the
+ * Copy for the free UK Snapshot page (/snapshot), written from the
  * structure of the reference report (TEKenable, 25 Nov 2026). The example
  * findings are anonymised: no client is named until the report is cleared
  * for public use.
@@ -8,11 +8,11 @@
 export const MC_HERO = {
   title: "See your firm the way a UK buyer does.",
   standfirst:
-    "A free UK Market Check for Irish B2B firms. We look at what a UK buyer, and the AI assistants they now ask, find when they look you up, side by side with what they find in Ireland.",
+    "A free UK Snapshot for Irish B2B firms. We look at what a UK buyer, and the AI assistants they now ask, find when they look you up, side by side with what they find in Ireland.",
 };
 
 export const MC_INTRO =
-  "Most Irish firms that sell into the UK are known at home and barely seen across the water. The Market Check shows where that gap is, in plain words, and the three things to fix first. Patrick Lynch and JP Murphy prepare every one.";
+  "Most Irish firms that sell into the UK are known at home and barely seen across the water. The Snapshot shows where that gap is, in plain words, and the three things to fix first. Patrick Lynch and JP Murphy prepare every one.";
 
 export const MC_CHECKS = [
   {
@@ -54,7 +54,7 @@ export const MC_GETS = [
 ];
 
 export const MC_EXAMPLE = {
-  intro: "From a recent UK Market Check for an established Irish software and services firm with more than 200 people:",
+  intro: "From a recent UK Snapshot for an established Irish software and services firm with more than 200 people:",
   findings: [
     { big: "1 of 20", line: "UK AI answers named the firm, against 3 of 20 in Ireland. Two Irish rivals already turned up in the UK answers." },
     { big: "5 of 5", line: "AI assistants described it as an Irish firm first. None led with its London office or its UK clients." },
@@ -67,7 +67,7 @@ export const MC_EXAMPLE = {
 
 export const MC_STEPS = [
   "You send the form.",
-  "We run the checks and write your Market Check.",
+  "We run the checks and write your Snapshot.",
   "We send you a private link to read it.",
   "If it's useful, we talk it through on a free 30-minute call.",
 ];
