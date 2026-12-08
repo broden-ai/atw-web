@@ -56,19 +56,16 @@ export const TRACK_RECORD: (Confirmable & { headline: string; client: string; li
     headline: "From zero",
     client: "Streem",
     line: "Launched an Australian platform in the UK from scratch, winning Schroders, AutoTrader and Chelsea FC.",
-    confirm: "Streem's permission to be named",
   },
   {
     headline: "£2.2m",
     client: "CARMA",
     line: "UK pipeline built in five months, tested before the firm committed. First deal closed.",
-    confirm: "CARMA's permission to be named with figures",
   },
   {
     headline: "3 clients",
     client: "Let's Talk Talent",
     line: "Took a UK firm into the UAE, reusing three-quarters of its UK material: 19 sales opportunities and three clients in nine months.",
-    confirm: "LTT's permission to be named with figures",
   },
 ];
 
@@ -290,7 +287,6 @@ export const PATRICK = {
     { text: "20+ years in digital marketing across ecommerce, fintech, SaaS and telecoms, including Ocado, TalkTalk, William Hill and WorldRemit." },
     {
       text: "At TalkTalk he sat on the senior management team and the UK commercial leadership team, and helped grow online from 10% to 50% of group sales.",
-      confirm: "TalkTalk figure: 10% to 50% of group sales, or 75% with 36% lower cost",
     },
     { text: "International work: LTT's launch in the UAE, TeachBack across MENA and APAC, WorldRemit in the US, Canada and Australia, William Hill's US expansion, IxDF's global growth." },
   ] as (Confirmable & { text: string })[],
@@ -305,11 +301,9 @@ export const JP = {
     { text: "Sales, 30 years in London. Based in Canary Wharf. Background at IBM, Getty Images and Kantar." },
     {
       text: "Launched Streem, an Australian platform, in the UK from zero, winning Schroders, AutoTrader and Chelsea FC.",
-      confirm: "Streem's permission to be named",
     },
     {
       text: "Built £2.2m of UK pipeline for CARMA in five months, tested before the firm invested, and closed the first deal.",
-      confirm: "CARMA's permission to be named with figures",
     },
   ] as (Confirmable & { text: string })[],
   bioConfirm: "JP's longer bio wording",
@@ -324,10 +318,10 @@ export const PROOF_INTRO =
   "Work we've each led: overseas firms launched into the UK, UK firms taken into new markets, and some of the UK's best-known consumer brands.";
 
 export const PROOF_STATS: (Confirmable & { big: string; line: string })[] = [
-  { big: "£2.2m", line: "UK pipeline for CARMA in five months", confirm: "CARMA's permission to be named with figures" },
-  { big: "5x", line: "teachers supported by TeachBack in under a year", confirm: "TeachBack's OK to publish" },
-  { big: "3 clients", line: "and 19 sales opportunities for LTT in the UAE in nine months", confirm: "LTT's permission to be named with figures" },
-  { big: "10% to 50%", line: "online share of TalkTalk group sales", confirm: "TalkTalk figure: 10% to 50% of group sales, or 75% with 36% lower cost" },
+  { big: "£2.2m", line: "UK pipeline for CARMA in five months" },
+  { big: "5x", line: "teachers supported by TeachBack in under a year" },
+  { big: "3 clients", line: "and 19 sales opportunities for LTT in the UAE in nine months" },
+  { big: "10% to 50%", line: "online share of TalkTalk group sales" },
 ];
 
 export const CASES: (Confirmable & {
@@ -345,7 +339,6 @@ export const CASES: (Confirmable & {
     headline: "£2.2m",
     action: "Built UK pipeline for CARMA, proving the market before the firm committed to it.",
     result: "£2.2m of UK pipeline in five months, and the first deal closed.",
-    confirm: "CARMA's permission to be named with figures",
   },
   {
     client: "Streem",
@@ -354,7 +347,6 @@ export const CASES: (Confirmable & {
     headline: "From zero",
     action: "Launched an Australian platform in the UK with no existing customers.",
     result: "Won Schroders, AutoTrader and Chelsea FC.",
-    confirm: "Streem's permission to be named",
   },
   {
     client: "Let's Talk Talent",
@@ -365,7 +357,6 @@ export const CASES: (Confirmable & {
       "Realigned the marketing proposition with business goals, focused spend on the channels that reach ideal customers, and replaced agency resource. Then launched in the UAE, reusing 32 of its 42 UK content assets.",
     result:
       "UK revenue grew 20%. The UAE launch produced 19 sales opportunities and 3 clients in nine months, despite two to three months of lockdown.",
-    confirm: "LTT's permission to be named with figures",
   },
   {
     client: "TeachBack",
@@ -374,7 +365,6 @@ export const CASES: (Confirmable & {
     headline: "5x",
     action: "Built the marketing to bring UK teachers home from international schools across MENA and APAC.",
     result: "Teachers supported grew fivefold in under a year.",
-    confirm: "TeachBack's OK to publish",
   },
   {
     client: "TalkTalk",
@@ -382,7 +372,6 @@ export const CASES: (Confirmable & {
     who: "Patrick",
     action: "Ran performance marketing for a £1.3bn UK consumer business, on the senior management team.",
     result: "Helped grow online from 10% to 50% of group sales.",
-    confirm: "TalkTalk figure: 10% to 50% of group sales, or 75% with 36% lower cost",
   },
   {
     client: "William Hill",
@@ -405,26 +394,22 @@ export const TESTIMONIALS: (Confirmable & { quote: string; who: string; role: st
       "helped us move from a strategy that wasn't delivering to one that is now generating real results, leads and bottom line impact",
     who: "Craig Howells",
     role: "Sales & Operations Director, Let's Talk Talent",
-    confirm: "Craig Howells' permission to be quoted",
   },
   {
     quote:
       "quickly got under the skin of our brand, brought clarity to our marketing strategy, and gave us tangible ways to drive growth",
     who: "Jo Taylor",
     role: "MD, Let's Talk Talent",
-    confirm: "Jo Taylor's permission to be quoted",
   },
   {
     quote:
       "They haven't just helped shape our brand; they have reshaped how we operate and our direction of growth",
     who: "Hermione Thomas",
     role: "TeachBack",
-    confirm: "Hermione Thomas' permission to be quoted",
   },
   {
     quote: "relentlessly KPI and analytics driven, a strong people leader, and always putting the customer first",
     who: "Olivia Streatfeild",
     role: "Managed Patrick at TalkTalk",
-    confirm: "Olivia Streatfeild's permission to be quoted",
   },
 ];

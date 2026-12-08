@@ -29,7 +29,6 @@ export const BOOK_HREF = BOOKING_URL ?? "/contact";
 export const NAV = [
   { label: "How it works", href: "/how-it-works" },
   { label: "Why the UK", href: "/why-the-uk" },
-  { label: "Proof", href: "/proof" },
   { label: "About", href: "/about" },
   { label: "Free UK Snapshot", href: "/snapshot" },
 ] as const;

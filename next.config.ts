@@ -3,6 +3,9 @@ import path from "node:path";
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
+  async redirects() {
+    return [{ source: "/proof", destination: "/about#work", permanent: true }];
+  },
   async headers() {
     return [
       {

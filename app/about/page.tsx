@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero, Section, Eyebrow, H2, Confirm, MaybeConfirm } from "@/components/ui";
-import { ABOUT, PATRICK, JP } from "@/content/copy";
+import { ABOUT, PATRICK, JP, TESTIMONIALS } from "@/content/copy";
+import { CaseGrid, Quote } from "@/components/Proof";
 
 export const metadata: Metadata = {
   title: "About",
@@ -47,6 +48,24 @@ export default function About() {
             {ABOUT.irish}
           </blockquote>
         </div>
+      </Section>
+
+      <Section tone="white" id="work">
+        <Eyebrow>Selected work</Eyebrow>
+        <H2>What we did, and what it delivered.</H2>
+        <CaseGrid />
+      </Section>
+
+      <Section tone="paper">
+        <Eyebrow>In their words</Eyebrow>
+        <H2>What clients and colleagues say.</H2>
+        <ul className="mt-10 grid gap-5 md:grid-cols-2">
+          {TESTIMONIALS.map((t) => (
+            <li key={t.who}>
+              <Quote t={t} tone="white" />
+            </li>
+          ))}
+        </ul>
       </Section>
     </>
   );

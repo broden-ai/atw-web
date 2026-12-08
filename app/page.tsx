@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Container, Section, Eyebrow, H2, Button, MaybeConfirm } from "@/components/ui";
+import { Container, Section, Eyebrow, H2, Button } from "@/components/ui";
 import { LogoTile } from "@/components/Logo";
-import { showUnconfirmed } from "@/lib/confirm";
+import { Quote, quoteBy } from "@/components/Proof";
 import { BOOK_HREF } from "@/content/site";
 import {
   HOME,
@@ -10,12 +10,12 @@ import {
   STEPS_NOTE,
   COST,
   PEOPLE_SHORT,
-  TRACK_RECORD,
+  PROOF_STATS,
   KEY_GAP_FIGURE,
 } from "@/content/copy";
 
 export default function Home() {
-  const track = TRACK_RECORD.filter((t) => showUnconfirmed() || !t.confirm);
+  const homeQuote = quoteBy("Jo Taylor");
   return (
     <>
       {/* Hero */}
@@ -144,31 +144,29 @@ export default function Home() {
         </p>
       </Section>
 
-      {/* Track record (hidden until the clients' permission is confirmed) */}
-      {track.length > 0 && (
+      {/* Track record */}
       <Section tone="paper">
         <Eyebrow>Track record</Eyebrow>
         <H2>We've done this before.</H2>
-        <ul className="mt-10 grid gap-5 md:grid-cols-3">
-          {track.map((t) => (
-            <li key={t.client}>
-              <MaybeConfirm confirm={t.confirm}>
-                <div className="h-full rounded-2xl bg-white p-7 shadow-[0_1px_0_#D9D5CC]">
-                  <p className="font-heading text-4xl font-extrabold text-forest">{t.headline}</p>
-                  <p className="eyebrow mt-3 !text-ink">{t.client}</p>
-                  <p className="mt-2">{t.line}</p>
-                </div>
-              </MaybeConfirm>
+        <ul className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {PROOF_STATS.map((s) => (
+            <li key={s.big} className="border-l-4 border-forest py-2 pl-5">
+              <p className="font-heading text-4xl font-extrabold text-forest md:text-[2.75rem]">{s.big}</p>
+              <p className="mt-1">{s.line}</p>
             </li>
           ))}
         </ul>
+        {homeQuote && (
+          <div className="mt-10 max-w-3xl">
+            <Quote t={homeQuote} tone="white" />
+          </div>
+        )}
         <p className="mt-6">
-          <Link href="/proof" className="cta-link">
-            More proof
+          <Link href="/about#work" className="cta-link">
+            See the work behind these numbers
           </Link>
         </p>
       </Section>
-      )}
     </>
   );
 }

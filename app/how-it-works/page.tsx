@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero, Section, Eyebrow, H2, Button } from "@/components/ui";
 import { BOOK_HREF } from "@/content/site";
+import { quoteBy } from "@/components/Proof";
 import { HOW, FUNNEL, STEPS_FULL, STEPS_NOTE, PRICE, NOT_REPLACE, DIFFERENTIATOR, COST } from "@/content/copy";
 
 export const metadata: Metadata = {
@@ -81,6 +82,29 @@ export default function HowItWorks() {
               </div>
             );
           })}
+        </div>
+
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          {[
+            { label: "Marketing in practice", big: "+20%", line: "UK revenue growth for Let's Talk Talent, then 3 clients in the UAE in nine months.", quote: quoteBy("Craig Howells") },
+            { label: "Sales in practice", big: "£2.2m", line: "UK pipeline for CARMA in five months, tested before the firm committed. First deal closed.", quote: undefined },
+          ].map((p) => (
+            <div key={p.label} className="flex flex-col rounded-2xl bg-paper p-7">
+              <p className="eyebrow">{p.label}</p>
+              <p className="mt-2 font-heading text-4xl font-extrabold text-forest">{p.big}</p>
+              <p className="mt-2 text-lg">{p.line}</p>
+              {p.quote ? (
+                <blockquote className="mt-5 border-l-4 border-forest pl-4 italic text-ink">
+                  &ldquo;&hellip;{p.quote.quote}&rdquo;
+                  <span className="mt-1 block text-sm not-italic text-slate">{p.quote.who}, {p.quote.role}</span>
+                </blockquote>
+              ) : (
+                <p className="mt-5 border-l-4 border-forest pl-4 text-ink">
+                  JP also launched Streem, an Australian platform, in the UK from zero, winning Schroders, AutoTrader and Chelsea FC.
+                </p>
+              )}
+            </div>
+          ))}
         </div>
       </Section>
 
