@@ -38,3 +38,11 @@ See `.env.example` for every variable.
 A Market Check row is Ready when Company, Irish website and LinkedIn: main
 contact are filled, otherwise Needs attention. Web requests count towards the
 10-row Ready/Processing cap used by the JP intake task.
+
+## Before going live
+
+- Delete the `SHOW_UNCONFIRMED=1` production variable in Vercel. It is set
+  while the site is in review so the placeholders show on the production URL.
+- Add `acrossthewater.co.uk` to the Vercel project and point DNS at Vercel.
+- Add `RESEND_API_KEY` and `CONTACT_FROM`, and `NEXT_PUBLIC_BOOKING_URL` once
+  a booking link exists.
