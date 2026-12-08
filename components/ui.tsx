@@ -84,13 +84,13 @@ export function PageHero({ eyebrow, title, children }: { eyebrow: string; title:
 /** The one-pager footer, as a band before the site footer on every page. */
 export function CtaBand() {
   return (
-    <section className="bg-forest-deep py-14 text-forest-pale md:py-16">
+    <section className="border-t border-stone bg-forest-pale py-14 text-ink md:py-16">
       <Container className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
         <div>
-          <p className="font-heading text-2xl font-bold text-paper md:text-3xl">{CTA.title}</p>
-          <p className="mt-2 text-lg italic">{CTA.line}</p>
+          <p className="font-heading text-2xl font-bold text-ink md:text-3xl">{CTA.title}</p>
+          <p className="mt-2 text-lg italic text-body">{CTA.line}</p>
         </div>
-        <Button href={BOOK_HREF} variant="onGreen">
+        <Button href={BOOK_HREF}>
           {CTA.button}
         </Button>
       </Container>

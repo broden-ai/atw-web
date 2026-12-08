@@ -3,25 +3,77 @@ import Link from "next/link";
 import { PageHero, Section, Eyebrow, H2, Confirm, Button } from "@/components/ui";
 import { AjaxForm, Field } from "@/components/forms";
 import { BOOK_HREF } from "@/content/site";
+import { MC_HERO, MC_INTRO, MC_CHECKS, MC_GETS, MC_EXAMPLE, MC_STEPS } from "@/content/market-check";
 
 export const metadata: Metadata = {
   title: "Free UK Market Check",
-  description: "A free, outside-in look at how a UK buyer sees your firm today.",
+  description: "A free UK Market Check: what UK buyers and AI assistants find when they look up your firm, side by side with Ireland.",
 };
 
 export default function Snapshot() {
   return (
     <>
-      <PageHero eyebrow="Free UK Market Check" title="See your firm the way a UK buyer does.">
-        <p>A free, outside-in UK Market Check for Irish B2B firms, from Patrick Lynch and JP Murphy.</p>
-        <div className="mt-4">
-          <Confirm note="hero wording for this page (drafted, not in the pack)" />
-        </div>
+      <PageHero eyebrow="Free UK Market Check" title={MC_HERO.title}>
+        <p>{MC_HERO.standfirst}</p>
+        <p className="mt-6">
+          <a href="#request" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-paper px-6 py-3 font-semibold text-forest hover:bg-white">
+            Request your free Market Check <span aria-hidden="true">→</span>
+          </a>
+        </p>
       </PageHero>
+
+      <Section tone="white">
+        <p className="max-w-3xl font-heading text-2xl font-bold leading-snug text-ink">{MC_INTRO}</p>
+        <div className="mt-12 space-y-12">
+          <div>
+            <Eyebrow>What we look at</Eyebrow>
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {MC_CHECKS.map((c) => (
+                <li key={c.title} className="rounded-2xl border border-stone bg-paper p-6">
+                  <h3 className="text-lg font-bold">{c.title}</h3>
+                  <p className="mt-2">{c.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <Eyebrow>What you get</Eyebrow>
+            <ul className="mt-4 grid gap-3 text-lg md:grid-cols-2">
+              {MC_GETS.map((g) => (
+                <li key={g} className="flex gap-3">
+                  <span aria-hidden="true" className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-forest" />
+                  {g}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6">
+              <Confirm note="how long a Market Check takes to arrive" />
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="paper">
+        <Eyebrow>What a recent check found</Eyebrow>
+        <H2 className="max-w-3xl">Known at home. Barely seen across the water.</H2>
+        <p className="mt-4 max-w-3xl text-lg">{MC_EXAMPLE.intro}</p>
+        <ul className="mt-8 grid gap-5 md:grid-cols-4">
+          {MC_EXAMPLE.findings.map((f) => (
+            <li key={f.big} className="rounded-2xl bg-white p-6 shadow-[0_1px_0_#D9D5CC]">
+              <p className="font-heading text-4xl font-extrabold text-forest">{f.big}</p>
+              <p className="mt-3">{f.line}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 max-w-3xl text-lg">{MC_EXAMPLE.outro}</p>
+        <div className="mt-6">
+          <Confirm note="link to the full TEKenable report, once it is cleared for public use" />
+        </div>
+      </Section>
 
       <Section tone="paper">
         <div className="grid gap-12 md:grid-cols-[1.25fr_1fr]">
-          <div className="rounded-2xl border border-stone bg-white p-6 md:p-8">
+          <div id="request" className="scroll-mt-6 rounded-2xl border border-stone bg-white p-6 md:p-8">
             <h2 className="text-2xl font-bold">Request your UK Market Check</h2>
             <p className="mt-2 text-slate">It takes about two minutes. We review each request before anything is sent.</p>
             <div className="mt-6">
@@ -94,22 +146,9 @@ export default function Snapshot() {
 
           <div className="space-y-10">
             <div>
-              <Eyebrow>What we look at</Eyebrow>
-              <Confirm note="the checks a UK Market Check covers, taken from the TEKenable reference report" />
-            </div>
-            <div>
-              <Eyebrow>What you get</Eyebrow>
-              <Confirm note="a public sample report and how long a Market Check takes" />
-            </div>
-            <div>
               <Eyebrow>How it works</Eyebrow>
               <ol className="space-y-3 text-lg">
-                {[
-                  "You send the form.",
-                  "We build your UK Market Check.",
-                  "We send it to you.",
-                  "If it's useful, we talk it through on a free 30-minute call.",
-                ].map((s, i) => (
+                {MC_STEPS.map((s, i) => (
                   <li key={s} className="flex gap-3">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-forest text-sm font-bold text-paper">
                       {i + 1}

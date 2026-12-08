@@ -4,7 +4,7 @@
  *
  * Env: RESEND_API_KEY, CONTACT_FROM (a sender on a domain verified in
  * Resend, e.g. "Across the Water <website@acrossthewater.co.uk>"),
- * CONTACT_TO (defaults to plynch@acrossthewater.co.uk), and optionally
+ * CONTACT_TO (defaults to info@acrossthewater.co.uk), and optionally
  * TURNSTILE_SECRET_KEY.
  */
 import { SITE } from "@/content/site";

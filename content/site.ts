@@ -12,7 +12,7 @@ export const SITE = {
   url: "https://acrossthewater.co.uk",
   description: "UK growth for Irish B2B firms",
   tagline: "Helping Irish B2B firms win customers in the UK.",
-  email: "plynch@acrossthewater.co.uk",
+  email: "info@acrossthewater.co.uk",
   linkedin: "https://www.linkedin.com/company/acrossthewater-uk",
   partners: "Patrick Lynch + JP Murphy",
 } as const;

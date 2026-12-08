@@ -25,7 +25,7 @@ export default function Home() {
             <p className="eyebrow eyebrow-on-dark mb-4">UK growth for Irish B2B firms</p>
             <h1 className="text-[2.6rem] font-extrabold leading-[1.04] text-paper sm:text-6xl md:text-[4.25rem]">
               {HOME.headline[0]}{" "}
-              <em className="block not-italic text-forest-pale">{HOME.headline[1]}</em>
+              <span className="block">{HOME.headline[1]}</span>
             </h1>
             <p className="mt-6 max-w-2xl text-xl leading-relaxed text-paper/95">{HOME.standfirst}</p>
             <p className="mt-4 max-w-2xl">{HOME.forWho}</p>

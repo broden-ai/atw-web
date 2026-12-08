@@ -183,7 +183,6 @@ export const WHY = {
   ],
   reuse:
     "About three-quarters of what you've built in Ireland can work in the UK. We know which parts, we adapt the rest, and we build the one thing you can't bring with you: UK proof.",
-  reuseNote: "Measured on the LTT content library, where 32 of 42 assets were reusable.",
   springboard:
     "Win Ireland and the UK under your own brand, profitably, then use that cash and proof to fund the next market.",
 };

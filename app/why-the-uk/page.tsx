@@ -54,7 +54,6 @@ export default function WhyTheUk() {
           <div>
             <Eyebrow>What travels</Eyebrow>
             <p className="font-heading text-2xl font-bold leading-snug text-ink">{WHY.reuse}</p>
-            <p className="mt-3 text-slate">{WHY.reuseNote}</p>
           </div>
           <div>
             <Eyebrow>And after the UK</Eyebrow>
