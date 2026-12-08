@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero, Section, Eyebrow, H2, Button } from "@/components/ui";
-import { BOOK_HREF } from "@/content/site";
+import { PageHero, Section, Eyebrow, H2 } from "@/components/ui";
 import { quoteBy } from "@/components/Proof";
 import { HOW, FUNNEL, STEPS_FULL, STEPS_NOTE, PRICE, DIFFERENTIATOR, COST } from "@/content/copy";
 
@@ -181,13 +180,10 @@ export default function HowItWorks() {
           </ul>
         </div>
 
-        <div className="mt-10 flex flex-col gap-5 rounded-2xl border border-stone p-6 md:flex-row md:items-center md:justify-between md:p-8">
-          <p className="max-w-xl text-lg">
-            <strong className="text-ink">Price.</strong> We&apos;ll take you through it on the free 30-minute UK
-            Readiness Review call, once we know what you need.
-          </p>
-          <Button href={BOOK_HREF}>Book the free Readiness Review</Button>
-        </div>
+        <p className="mt-8 max-w-3xl text-lg">
+          <strong className="text-ink">Price.</strong> We&apos;ll take you through it on the free 30-minute UK
+          Readiness Review call, once we know what you need.
+        </p>
       </Section>
     </>
   );

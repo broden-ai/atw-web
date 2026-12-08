@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CtaBand } from "@/components/ui";
+import { CtaBandGate } from "@/components/CtaBandGate";
 import { SITE } from "@/content/site";
 import "./globals.css";
 
@@ -43,7 +44,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <Header />
         <main id="main">{children}</main>
-        <CtaBand />
+        <CtaBandGate>
+          <CtaBand />
+        </CtaBandGate>
         <Footer />
         <Analytics />
       </body>
