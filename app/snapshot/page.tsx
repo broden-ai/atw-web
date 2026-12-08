@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container, Section, Eyebrow, H2, Confirm, Button } from "@/components/ui";
+import { Container, Section, Eyebrow, H2, Confirm } from "@/components/ui";
 import { SnapshotForm } from "@/components/SnapshotForm";
 import { BOOK_HREF } from "@/content/site";
 import { MC_HERO, MC_INTRO, MC_CHECKS, MC_GETS, MC_EXAMPLE, MC_STEPS } from "@/content/market-check";
@@ -106,16 +106,6 @@ export default function Snapshot() {
         </p>
       </Section>
 
-      <Section tone="paper">
-        <H2>Rather talk first?</H2>
-        <p className="mt-3 max-w-2xl text-lg">
-          The UK Readiness Review is a free 30-minute call with both of us. We&apos;ll tell you plainly whether the UK is
-          right for you now.
-        </p>
-        <div className="mt-6">
-          <Button href={BOOK_HREF}>Book a call</Button>
-        </div>
-      </Section>
     </>
   );
 }
