@@ -283,12 +283,9 @@ export const PATRICK = {
   role: "Marketing",
   linkedin: "https://www.linkedin.com/in/patricklynch-cmo/",
   bullets: [
-    { text: "Founder of broden.ai, a fractional CMO and growth marketing consultancy. Based in Teddington, South West London." },
-    { text: "20+ years in digital marketing across ecommerce, fintech, SaaS and telecoms, including Ocado, TalkTalk, William Hill and WorldRemit." },
-    {
-      text: "At TalkTalk he sat on the senior management team and the UK commercial leadership team, and helped grow online from 10% to 50% of group sales.",
-    },
-    { text: "International work: LTT's launch in the UAE, TeachBack across MENA and APAC, WorldRemit in the US, Canada and Australia, William Hill's US expansion, IxDF's global growth." },
+    { text: "Marketing, 20+ years in London. Based in Teddington. Background at Ocado, TalkTalk, William Hill and WorldRemit." },
+    { text: "At TalkTalk, sat on the senior management team and helped grow online from 10% to 50% of group sales." },
+    { text: "Took Let's Talk Talent into the UAE and TeachBack across MENA and APAC. Founder of broden.ai." },
   ] as (Confirmable & { text: string })[],
   photoConfirm: "Patrick's headshot",
 };

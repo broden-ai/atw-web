@@ -91,7 +91,7 @@ function Person({
     .map((w) => w[0])
     .join("");
   return (
-    <article className="rounded-2xl border border-stone bg-paper p-7">
+    <article className="flex h-full flex-col rounded-2xl border border-stone bg-paper p-7">
       <div className="flex items-center gap-5">
         <div
           className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-forest font-heading text-2xl font-extrabold text-paper"
@@ -120,7 +120,7 @@ function Person({
         ))}
       </ul>
       {extra && <div className="mt-4">{extra}</div>}
-      {linkedin && <div className="mt-5">{linkedin}</div>}
+      {linkedin && <div className="mt-auto pt-5">{linkedin}</div>}
     </article>
   );
 }
