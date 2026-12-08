@@ -31,7 +31,7 @@ export default function About() {
             photoConfirm={JP.photoConfirm}
             bullets={JP.bullets}
             extra={<Confirm note={JP.bioConfirm} />}
-            linkedin={<Confirm note={JP.linkedinConfirm} />}
+            linkedin={<a href={JP.linkedin} className="cta-link" target="_blank" rel="noopener">JP on LinkedIn</a>}
           />
         </div>
       </Section>

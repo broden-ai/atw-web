@@ -37,6 +37,16 @@ export function Footer() {
               </a>
             </li>
             <li>
+              <a href={SITE.patrickLinkedin} className="text-paper hover:underline" rel="noopener" target="_blank">
+                Patrick Lynch on LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href={SITE.jpLinkedin} className="text-paper hover:underline" rel="noopener" target="_blank">
+                JP Murphy on LinkedIn
+              </a>
+            </li>
+            <li>
               <Confirm note="which phone number goes on the site" inline />
             </li>
           </ul>

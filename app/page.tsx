@@ -127,6 +127,9 @@ export default function Home() {
               <p className="eyebrow">{p.role}</p>
               <h3 className="mt-1 text-2xl font-bold">{p.name}</h3>
               <p className="mt-2 text-lg">{p.line}</p>
+              <a href={p.linkedin} className="cta-link mt-4" target="_blank" rel="noopener">
+                {p.name.split(" ")[0]} on LinkedIn
+              </a>
             </li>
           ))}
         </ul>

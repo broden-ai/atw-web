@@ -44,8 +44,8 @@ export const COST = {
 };
 
 export const PEOPLE_SHORT = [
-  { name: "JP Murphy", role: "Sales", line: "30 years in London. IBM, Getty Images, Kantar." },
-  { name: "Patrick Lynch", role: "Marketing", line: "20 years in London. TalkTalk, Ocado, William Hill." },
+  { name: "JP Murphy", role: "Sales", line: "30 years in London. IBM, Getty Images, Kantar.", linkedin: "https://www.linkedin.com/in/johnpaul-jp-murphy/" },
+  { name: "Patrick Lynch", role: "Marketing", line: "20 years in London. TalkTalk, Ocado, William Hill.", linkedin: "https://www.linkedin.com/in/patricklynch-cmo/" },
 ];
 
 export const TRACK_RECORD: (Confirmable & { headline: string; client: string; line: string })[] = [
@@ -298,7 +298,7 @@ export const PATRICK = {
 export const JP = {
   name: "JP Murphy",
   role: "Sales",
-  linkedinConfirm: "JP's LinkedIn URL",
+  linkedin: "https://www.linkedin.com/in/johnpaul-jp-murphy/",
   bullets: [
     { text: "Sales, 30 years in London. Based in Canary Wharf. Background at IBM, Getty Images and Kantar." },
     {

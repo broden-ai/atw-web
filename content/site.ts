@@ -13,7 +13,9 @@ export const SITE = {
   description: "UK growth for Irish B2B firms",
   tagline: "Helping Irish B2B firms win customers in the UK.",
   email: "info@acrossthewater.co.uk",
-  linkedin: "https://www.linkedin.com/company/acrossthewater-uk",
+  linkedin: "https://www.linkedin.com/company/acrossthewater-uk/",
+  patrickLinkedin: "https://www.linkedin.com/in/patricklynch-cmo/",
+  jpLinkedin: "https://www.linkedin.com/in/johnpaul-jp-murphy/",
   partners: "Patrick Lynch + JP Murphy",
 } as const;
 
