@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero, Section, Eyebrow, H2, Button } from "@/components/ui";
 import { BOOK_HREF } from "@/content/site";
 import { quoteBy } from "@/components/Proof";
-import { HOW, FUNNEL, STEPS_FULL, STEPS_NOTE, PRICE, NOT_REPLACE, DIFFERENTIATOR, COST } from "@/content/copy";
+import { HOW, FUNNEL, STEPS_FULL, STEPS_NOTE, PRICE, DIFFERENTIATOR, COST } from "@/content/copy";
 
 export const metadata: Metadata = {
   title: "How it works",
@@ -166,11 +166,6 @@ export default function HowItWorks() {
               Qualified UK sales meetings by month 3.
             </p>
             <p className="mt-5 text-lg leading-relaxed">{PRICE.promise}</p>
-            <div className="mt-auto pt-8">
-              <p className="border-t border-forest-pale/25 pt-5 text-sm leading-relaxed">
-                <strong className="text-paper">What it doesn&apos;t replace.</strong> {NOT_REPLACE}
-              </p>
-            </div>
           </div>
 
           <ul className="grid gap-6 sm:grid-cols-2">
