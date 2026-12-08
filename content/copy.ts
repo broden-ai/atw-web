@@ -38,9 +38,12 @@ export const STEPS_NOTE =
 
 export const COST = {
   title: "What it costs",
-  line: "Two senior people, sales and marketing, for about a third of the first-year cost of one.",
-  ours: { amount: "About £48k", label: "Six months with us, check included" },
-  hire: { amount: "About £136k–£141k", label: "One senior UK hire, year one" },
+  line: "Two senior people, sales and marketing, for less than the first-year cost of one senior UK hire.",
+  points: [
+    "Start with the UK Readiness Check, a short fixed-fee review priced on its own. Stopping after it is a real option.",
+    "Then six months, front-loaded: more of our time in months 1 to 3, less in months 4 to 6.",
+    "We'll take you through the price on the free UK Readiness Review call.",
+  ],
 };
 
 export const PEOPLE_SHORT = [
@@ -119,7 +122,6 @@ export const STEPS_FULL: (Confirmable & { title: string; when?: string; body: st
     title: "UK Readiness Check",
     when: "2 to 3 weeks",
     body: "A short fixed-fee review. It scores your proposition, assets, proof and sales set-up for the UK, and produces a reuse, adapt and build map plus a six-month plan.",
-    confirm: "Readiness Check price (about £2k is an assumption)",
   },
   {
     title: "Build",
@@ -139,8 +141,8 @@ export const STEPS_FULL: (Confirmable & { title: string; when?: string; body: st
 ];
 
 export const PRICE = {
-  rate: "£1,000 a day each, front-loaded: 5 days a month in months 1 to 3, then 3 days a month in months 4 to 6.",
-  total: "About £48k over six months, check included.",
+  rate: "Six months, front-loaded: more of our time in months 1 to 3, less in months 4 to 6.",
+  total: "Less than the first-year cost of one senior UK hire.",
   promise:
     "First qualified UK sales meetings, with people who fit your target profile, by month 3. We don't guarantee customers.",
   check: "The check is priced separately, so stopping after it is a real option.",

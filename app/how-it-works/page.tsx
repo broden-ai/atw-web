@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { PageHero, Section, Eyebrow, H2, Button, Confirm } from "@/components/ui";
+import { PageHero, Section, Eyebrow, H2, Button } from "@/components/ui";
 import { BOOK_HREF } from "@/content/site";
-import { HOW, FUNNEL, STEPS_FULL, STEPS_NOTE, PRICE, NOT_REPLACE, DIFFERENTIATOR, COST } from "@/content/copy";
+import { HOW, FUNNEL, STEPS_FULL, STEPS_NOTE, PRICE, NOT_REPLACE, DIFFERENTIATOR } from "@/content/copy";
 
 export const metadata: Metadata = {
   title: "How it works",
@@ -55,13 +55,6 @@ export default function HowItWorks() {
                 <h3 className="text-2xl font-bold">{s.title}</h3>
                 {s.when && <p className="eyebrow mt-1 !text-slate">{s.when}</p>}
                 <p className="mt-2 text-lg">{s.body}</p>
-                {s.confirm && (
-                  <div className="mt-3">
-                    <Confirm note={s.confirm}>
-                      <p className="px-2">Price: about £2k.</p>
-                    </Confirm>
-                  </div>
-                )}
               </div>
             </li>
           ))}
@@ -77,7 +70,7 @@ export default function HowItWorks() {
             <p className="mt-5 text-lg">{PRICE.rate}</p>
             <p className="mt-3 text-lg">{PRICE.check}</p>
             <p className="mt-6 rounded-2xl bg-paper p-5">
-              <strong className="text-ink">Compare:</strong> about £136k–£141k for one senior UK hire in year one. {COST.line}
+              We&apos;ll take you through the price on the free UK Readiness Review call.
             </p>
           </div>
           <div>

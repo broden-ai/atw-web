@@ -102,7 +102,7 @@ export default function Home() {
         <p className="mt-6 max-w-3xl">{STEPS_NOTE}</p>
         <p className="mt-4">
           <Link href="/how-it-works" className="cta-link">
-            The full plan and price
+            The full plan and how pricing works
           </Link>
         </p>
       </Section>
@@ -111,10 +111,14 @@ export default function Home() {
       <Section tone="paper">
         <Eyebrow>{COST.title}</Eyebrow>
         <H2 className="max-w-3xl">{COST.line}</H2>
-        <div className="mt-10 space-y-6">
-          <CostBar amount={COST.ours.amount} label={COST.ours.label} width="34%" green />
-          <CostBar amount={COST.hire.amount} label={COST.hire.label} width="100%" />
-        </div>
+        <ul className="mt-8 max-w-3xl space-y-3 text-lg">
+          {COST.points.map((pt) => (
+            <li key={pt} className="flex gap-3">
+              <span aria-hidden="true" className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-forest" />
+              {pt}
+            </li>
+          ))}
+        </ul>
       </Section>
 
       {/* People */}
@@ -166,19 +170,5 @@ export default function Home() {
       </Section>
       )}
     </>
-  );
-}
-
-function CostBar({ amount, label, width, green = false }: { amount: string; label: string; width: string; green?: boolean }) {
-  return (
-    <div>
-      <p className="mb-2 flex flex-wrap items-baseline gap-x-3">
-        <span className="font-heading text-2xl font-extrabold text-ink">{amount}</span>
-        <span className="text-slate">{label}</span>
-      </p>
-      <div className="h-5 w-full rounded-full bg-white">
-        <div className={`h-5 rounded-full ${green ? "bg-forest" : "bg-stone"}`} style={{ width }} />
-      </div>
-    </div>
   );
 }
