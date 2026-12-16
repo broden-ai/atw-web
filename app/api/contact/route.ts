@@ -1,8 +1,10 @@
 /**
- * Contact form. Sends the enquiry by email through Resend, as the TeachBack
- * site does.
+ * Contact form. When CONTACT_WEBHOOK_URL and CONTACT_WEBHOOK_TOKEN are set,
+ * the enquiry goes to the n8n workflow "ATW - Contact form to email", which
+ * emails it to info@acrossthewater.co.uk. Otherwise it is sent through Resend,
+ * as the TeachBack site does.
  *
- * Env: RESEND_API_KEY, CONTACT_FROM (a sender on a domain verified in
+ * Env: CONTACT_WEBHOOK_URL + CONTACT_WEBHOOK_TOKEN, or RESEND_API_KEY, CONTACT_FROM (a sender on a domain verified in
  * Resend, e.g. "Across the Water <website@acrossthewater.co.uk>"),
  * CONTACT_TO (defaults to info@acrossthewater.co.uk), and optionally
  * TURNSTILE_SECRET_KEY.
@@ -32,6 +34,24 @@ export async function POST(request: Request) {
   const message = clean(b.message, 5000);
   if (!name || !isEmail(email) || !message) {
     return json({ ok: false, error: "Please add your name, a valid email and a message." }, 400);
+  }
+
+  const hook = process.env.CONTACT_WEBHOOK_URL;
+  const hookToken = process.env.CONTACT_WEBHOOK_TOKEN;
+  if (hook && hookToken) {
+    const sent = await fetch(hook, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, company, message, token: hookToken }),
+    }).catch((err) => {
+      console.error("[contact] webhook failed", err);
+      return null;
+    });
+    if (!sent || !sent.ok) {
+      if (sent) console.error("[contact] webhook returned", sent.status, await sent.text().catch(() => ""));
+      return json({ ok: false, error: `We couldn't send your message. Please email ${SITE.email}.` }, 502);
+    }
+    return json({ ok: true });
   }
 
   const key = process.env.RESEND_API_KEY;
