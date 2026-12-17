@@ -1,11 +1,15 @@
 /**
  * Google Analytics 4 helpers.
  *
- * GA only loads when NEXT_PUBLIC_GA_MEASUREMENT_ID is set and, when the consent
- * banner is on, only after the visitor accepts analytics cookies.
+ * Google tags load only when NEXT_PUBLIC_GA_MEASUREMENT_ID or NEXT_PUBLIC_GTM_ID
+ * is set and, when the consent banner is on, only after the visitor accepts
+ * analytics cookies.
  */
 
 export const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "";
+/** Google Tag Manager container (GTM-XXXXXXX). Use this or GA_ID, not usually both. */
+export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "";
+export const ANALYTICS_ON = Boolean(GA_ID || GTM_ID);
 
 /** Set NEXT_PUBLIC_GA_CONSENT=off to load GA without asking first. */
 export const CONSENT_REQUIRED = process.env.NEXT_PUBLIC_GA_CONSENT !== "off";
@@ -55,10 +59,14 @@ function clearGaCookies() {
   }
 }
 
-/** Sends a GA4 event. Does nothing if GA isn't loaded (no ID, or no consent). */
+/**
+ * Sends an event: to GA4 directly when it's loaded, and as a dataLayer event
+ * for Tag Manager when GTM is loaded. Does nothing without consent or an ID.
+ */
 export function trackEvent(name: string, params: Record<string, unknown> = {}) {
-  if (typeof window === "undefined" || typeof window.gtag !== "function") return;
-  window.gtag("event", name, params);
+  if (typeof window === "undefined" || readConsent() === "denied") return;
+  if (GA_ID && typeof window.gtag === "function") window.gtag("event", name, params);
+  if (GTM_ID && Array.isArray(window.dataLayer)) window.dataLayer.push({ event: name, ...params });
 }
 
 export function openCookieSettings() {

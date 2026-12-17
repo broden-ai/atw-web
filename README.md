@@ -44,7 +44,10 @@ contact are filled, otherwise Needs attention. Web requests count towards the
 Vercel Web Analytics (cookieless) runs on every page. Google Analytics 4 runs
 when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set, and only after a visitor clicks
 Accept on the cookie banner (UK PECR). The choice is kept in localStorage, and
-"Cookie settings" in the footer reopens the banner. `NEXT_PUBLIC_GA_CONSENT=off`
+"Cookie settings" in the footer reopens the banner. `NEXT_PUBLIC_GTM_ID`
+(a GTM-XXXXXXX container) works the same way instead of, or as well as, the
+GA4 ID; with GTM, form sends are pushed to the dataLayer as `generate_lead`
+events, which need a Custom Event trigger and GA4 event tag in GTM. `NEXT_PUBLIC_GA_CONSENT=off`
 loads GA without asking. Both forms send a GA4 `generate_lead` event on a
 successful submit, with `form_name` set to `contact` or `uk_snapshot`. Mark
 `generate_lead` as a key event in GA4 to count them as conversions.

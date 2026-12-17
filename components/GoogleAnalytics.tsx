@@ -7,7 +7,9 @@ import {
   CONSENT_EVENT,
   openCookieSettings,
   CONSENT_REQUIRED,
+  ANALYTICS_ON,
   GA_ID,
+  GTM_ID,
   OPEN_SETTINGS_EVENT,
   readConsent,
   writeConsent,
@@ -15,8 +17,8 @@ import {
 } from "@/lib/analytics";
 
 /**
- * Loads GA4 and, unless NEXT_PUBLIC_GA_CONSENT=off, asks for consent first.
- * Nothing renders when NEXT_PUBLIC_GA_MEASUREMENT_ID is not set.
+ * Loads GA4 and/or Google Tag Manager and, unless NEXT_PUBLIC_GA_CONSENT=off,
+ * asks for consent first. Nothing renders when neither ID is set.
  * Page views on client-side navigation are sent by GA4's enhanced measurement
  * ("page changes based on browser history events", on by default).
  */
@@ -26,7 +28,7 @@ export function GoogleAnalytics() {
   const [bannerOpen, setBannerOpen] = useState(false);
 
   useEffect(() => {
-    if (!GA_ID || !CONSENT_REQUIRED) return;
+    if (!ANALYTICS_ON || !CONSENT_REQUIRED) return;
     const stored = readConsent();
     setConsent(stored);
     setBannerOpen(stored === null);
@@ -44,11 +46,11 @@ export function GoogleAnalytics() {
   // Changing the choice after GA has loaded: switch it off or back on.
   useEffect(() => {
     if (!consent || typeof window.gtag !== "function") return;
-    (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = consent === "denied";
+    if (GA_ID) (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = consent === "denied";
     window.gtag("consent", "update", { analytics_storage: consent });
   }, [consent]);
 
-  if (!GA_ID || !ready) return null;
+  if (!ANALYTICS_ON || !ready) return null;
 
   function choose(value: "granted" | "denied") {
     writeConsent(value);
@@ -59,16 +61,25 @@ export function GoogleAnalytics() {
     <>
       {consent === "granted" && (
         <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-          <Script id="ga4-init" strategy="afterInteractive">
+          <Script id="google-tags-init" strategy="afterInteractive">
             {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 window.gtag = gtag;
-window['ga-disable-${GA_ID}'] = false;
 gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
-gtag('js', new Date());
-gtag('config', '${GA_ID}', { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });`}
+gtag('js', new Date());${
+              GA_ID
+                ? `
+window['ga-disable-${GA_ID}'] = false;
+gtag('config', '${GA_ID}', { allow_google_signals: false, allow_ad_personalization_signals: false });`
+                : ""
+            }${GTM_ID ? `\ndataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });` : ""}`}
           </Script>
+          {GA_ID && (
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+          )}
+          {GTM_ID && (
+            <Script src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} strategy="afterInteractive" />
+          )}
         </>
       )}
       {CONSENT_REQUIRED && bannerOpen && (
@@ -107,7 +118,7 @@ gtag('config', '${GA_ID}', { anonymize_ip: true, allow_google_signals: false, al
 
 /** Footer link that reopens the banner. Hidden when there's nothing to choose. */
 export function CookieSettingsLink({ className }: { className?: string }) {
-  if (!GA_ID || !CONSENT_REQUIRED) return null;
+  if (!ANALYTICS_ON || !CONSENT_REQUIRED) return null;
   return (
     <button
       type="button"
