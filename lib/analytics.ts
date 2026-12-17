@@ -2,8 +2,7 @@
  * Google Analytics 4 helpers.
  *
  * Google tags load only when NEXT_PUBLIC_GA_MEASUREMENT_ID or NEXT_PUBLIC_GTM_ID
- * is set and, when the consent banner is on, only after the visitor accepts
- * analytics cookies.
+ * is set, and never for a visitor who has turned analytics off.
  */
 
 export const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "";
@@ -11,8 +10,18 @@ export const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "";
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "";
 export const ANALYTICS_ON = Boolean(GA_ID || GTM_ID);
 
-/** Set NEXT_PUBLIC_GA_CONSENT=off to load GA without asking first. */
-export const CONSENT_REQUIRED = process.env.NEXT_PUBLIC_GA_CONSENT !== "off";
+/**
+ * NEXT_PUBLIC_GA_CONSENT:
+ * - "optout" (default): analytics run unless the visitor turns them off. Relies on
+ *   the PECR statistical-purposes exception (Data (Use and Access) Act 2025, in
+ *   force 5 Feb 2026): stats only, Google as processor (Signals and data sharing
+ *   off in GA4), clear notice and a free, simple way to object.
+ * - "optin": nothing loads until the visitor clicks Accept.
+ * - "off": always on, no notice (not recommended).
+ */
+const MODE = process.env.NEXT_PUBLIC_GA_CONSENT || "optout";
+export const OPT_OUT = MODE !== "optin";
+export const SHOW_CHOICE = MODE !== "off";
 
 export const CONSENT_KEY = "atw-analytics-consent";
 export const CONSENT_EVENT = "atw:consent-change";

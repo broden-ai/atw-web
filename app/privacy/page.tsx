@@ -38,14 +38,18 @@ export default function Privacy() {
             personally.
           </p>
           <p>
-            If you agree, we also use Google Analytics to see how people find and use the site, for example which
-            pages they read and whether they send a form. It sets cookies (named <code>_ga</code>) that last up to
-            two years. Google processes this data for us. We don&apos;t use it for advertising, and we don&apos;t
-            send Google your name, email or anything you type into a form.
+            We also use Google Analytics to see how people find and use the site, for example which pages they read
+            and whether they send a form. We use it only to produce statistics that help us improve the site. It sets
+            cookies (named <code>_ga</code>) that last up to two years.
           </p>
           <p>
-            Google Analytics only runs after you choose Accept. You can change your mind at any time with the
-            Cookie settings link at the bottom of every page.
+            Google processes this data on our behalf. We have switched off Google Signals, advertising features and
+            Google&apos;s data-sharing settings, so it isn&apos;t used for advertising or linked to your Google
+            account. We don&apos;t send Google your name, email or anything you type into a form.
+          </p>
+          <p>
+            You can turn Google Analytics off at any time, free of charge, with the Cookie settings link at the bottom
+            of every page. Once it&apos;s off, it stays off on this browser and we remove its cookies.
           </p>
           <h2>Your rights</h2>
           <p>

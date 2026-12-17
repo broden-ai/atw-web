@@ -6,7 +6,8 @@ import { useEffect, useState } from "react";
 import {
   CONSENT_EVENT,
   openCookieSettings,
-  CONSENT_REQUIRED,
+  OPT_OUT,
+  SHOW_CHOICE,
   ANALYTICS_ON,
   GA_ID,
   GTM_ID,
@@ -17,20 +18,21 @@ import {
 } from "@/lib/analytics";
 
 /**
- * Loads GA4 and/or Google Tag Manager and, unless NEXT_PUBLIC_GA_CONSENT=off,
- * asks for consent first. Nothing renders when neither ID is set.
+ * Loads GA4 and/or Google Tag Manager, with an opt-out notice (default) or an
+ * opt-in banner (see NEXT_PUBLIC_GA_CONSENT in lib/analytics.ts).
+ * Nothing renders when neither ID is set.
  * Page views on client-side navigation are sent by GA4's enhanced measurement
  * ("page changes based on browser history events", on by default).
  */
 export function GoogleAnalytics() {
-  const [consent, setConsent] = useState<Consent>(CONSENT_REQUIRED ? null : "granted");
-  const [ready, setReady] = useState(!CONSENT_REQUIRED);
+  const [consent, setConsent] = useState<Consent>(SHOW_CHOICE ? null : "granted");
+  const [ready, setReady] = useState(!SHOW_CHOICE);
   const [bannerOpen, setBannerOpen] = useState(false);
 
   useEffect(() => {
-    if (!ANALYTICS_ON || !CONSENT_REQUIRED) return;
+    if (!ANALYTICS_ON || !SHOW_CHOICE) return;
     const stored = readConsent();
-    setConsent(stored);
+    setConsent(stored ?? (OPT_OUT ? "granted" : null));
     setBannerOpen(stored === null);
     setReady(true);
     const onChange = (e: Event) => setConsent((e as CustomEvent<Consent>).detail);
@@ -82,16 +84,18 @@ gtag('config', '${GA_ID}', { allow_google_signals: false, allow_ad_personalizati
           )}
         </>
       )}
-      {CONSENT_REQUIRED && bannerOpen && (
+      {SHOW_CHOICE && bannerOpen && (
         <div
           role="region"
-          aria-label="Cookie choices"
+          aria-label={OPT_OUT ? "Analytics notice" : "Cookie choices"}
           className="fixed inset-x-0 bottom-0 z-50 border-t-4 border-forest bg-paper shadow-[0_-4px_16px_rgba(0,0,0,0.12)]"
         >
           <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
             <p className="max-w-2xl text-ink">
-              Can we use analytics cookies? They help us see which pages are useful. We only set them if you say
-              yes. <Link href="/privacy#analytics" className="link">Privacy notice</Link>
+              {OPT_OUT
+                ? "We use Google Analytics to count visits and see which pages are useful. It sets cookies, and isn't used for advertising. You can turn it off."
+                : "Can we use analytics cookies? They help us see which pages are useful. We only set them if you say yes."}{" "}
+              <Link href="/privacy#analytics" className="link">Privacy notice</Link>
             </p>
             <div className="flex shrink-0 gap-3">
               <button
@@ -99,14 +103,14 @@ gtag('config', '${GA_ID}', { allow_google_signals: false, allow_ad_personalizati
                 onClick={() => choose("denied")}
                 className="inline-flex min-h-11 items-center rounded-lg border-2 border-forest px-5 py-2 font-semibold text-forest hover:bg-forest-pale"
               >
-                Reject
+                {OPT_OUT ? "Turn off analytics" : "Reject"}
               </button>
               <button
                 type="button"
                 onClick={() => choose("granted")}
                 className="inline-flex min-h-11 items-center rounded-lg border-2 border-forest bg-forest px-5 py-2 font-semibold text-paper hover:bg-forest-deep"
               >
-                Accept
+                {OPT_OUT ? "Keep analytics on" : "Accept"}
               </button>
             </div>
           </div>
@@ -118,7 +122,7 @@ gtag('config', '${GA_ID}', { allow_google_signals: false, allow_ad_personalizati
 
 /** Footer link that reopens the banner. Hidden when there's nothing to choose. */
 export function CookieSettingsLink({ className }: { className?: string }) {
-  if (!ANALYTICS_ON || !CONSENT_REQUIRED) return null;
+  if (!ANALYTICS_ON || !SHOW_CHOICE) return null;
   return (
     <button
       type="button"
