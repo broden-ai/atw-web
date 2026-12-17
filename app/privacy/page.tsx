@@ -32,10 +32,20 @@ export default function Privacy() {
             that only Patrick Lynch and JP Murphy use.
           </p>
           <Confirm note="how long requests are kept" />
-          <h2>Analytics</h2>
+          <h2 id="analytics">Analytics and cookies</h2>
           <p>
             We use Vercel Web Analytics to count page visits. It doesn&apos;t use cookies or identify you
             personally.
+          </p>
+          <p>
+            If you agree, we also use Google Analytics to see how people find and use the site, for example which
+            pages they read and whether they send a form. It sets cookies (named <code>_ga</code>) that last up to
+            two years. Google processes this data for us. We don&apos;t use it for advertising, and we don&apos;t
+            send Google your name, email or anything you type into a form.
+          </p>
+          <p>
+            Google Analytics only runs after you choose Accept. You can change your mind at any time with the
+            Cookie settings link at the bottom of every page.
           </p>
           <h2>Your rights</h2>
           <p>

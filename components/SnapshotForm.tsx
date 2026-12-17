@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { Field, Honeypot, Turnstile } from "@/components/forms";
+import { trackEvent } from "@/lib/analytics";
 
 const STEPS = ["About you", "Your UK plans", "LinkedIn profiles"] as const;
 const MAX_EXTRA = 3; // linkedin_2 to linkedin_4
@@ -62,7 +63,10 @@ export function SnapshotForm({ bookHref }: { bookHref: string }) {
         body: JSON.stringify(data),
       });
       const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (res.ok && body.ok) setStatus({ state: "done" });
+      if (res.ok && body.ok) {
+        setStatus({ state: "done" });
+        trackEvent("generate_lead", { form_name: "uk_snapshot" });
+      }
       else setStatus({ state: "error", message: body.error || "Something went wrong. Please try again." });
     } catch {
       setStatus({ state: "error", message: "Something went wrong. Please check your connection and try again." });

@@ -39,6 +39,18 @@ A Snapshot row is Ready when Company, Irish website and LinkedIn: main
 contact are filled, otherwise Needs attention. Web requests count towards the
 10-row Ready/Processing cap used by the JP intake task.
 
+## Analytics
+
+Vercel Web Analytics (cookieless) runs on every page. Google Analytics 4 runs
+when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set, and only after a visitor clicks
+Accept on the cookie banner (UK PECR). The choice is kept in localStorage, and
+"Cookie settings" in the footer reopens the banner. `NEXT_PUBLIC_GA_CONSENT=off`
+loads GA without asking. Both forms send a GA4 `generate_lead` event on a
+successful submit, with `form_name` set to `contact` or `uk_snapshot`. Mark
+`generate_lead` as a key event in GA4 to count them as conversions.
+`NEXT_PUBLIC_` variables are baked in at build time, so redeploy after
+changing them.
+
 ## Before going live
 
 - Delete the `SHOW_UNCONFIRMED=1` production variable in Vercel. It is set

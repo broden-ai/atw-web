@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FOOTER_NAV, SITE } from "@/content/site";
 import { Lockup } from "./Logo";
 import { Confirm } from "./ui";
+import { CookieSettingsLink } from "./GoogleAnalytics";
 
 export function Footer() {
   return (
@@ -57,9 +58,12 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {SITE.name}. <Confirm note="registered name and who the site is registered to" inline />
           </p>
-          <Link href="/privacy" className="hover:underline">
-            Privacy notice
-          </Link>
+          <div className="flex gap-5">
+            <Link href="/privacy" className="hover:underline">
+              Privacy notice
+            </Link>
+            <CookieSettingsLink className="hover:underline" />
+          </div>
         </div>
       </div>
     </footer>

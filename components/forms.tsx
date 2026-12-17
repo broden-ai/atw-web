@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useState, type ReactNode } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
@@ -82,8 +83,11 @@ export function AjaxForm({
   submitLabel,
   success,
   children,
+  analyticsName,
 }: {
   endpoint: string;
+  /** Sent to GA4 as form_name on a successful submit. */
+  analyticsName?: string;
   submitLabel: string;
   success: ReactNode;
   children: ReactNode;
@@ -101,7 +105,10 @@ export function AjaxForm({
         body: JSON.stringify(data),
       });
       const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (res.ok && body.ok) setStatus({ state: "done" });
+      if (res.ok && body.ok) {
+        setStatus({ state: "done" });
+        if (analyticsName) trackEvent("generate_lead", { form_name: analyticsName });
+      }
       else setStatus({ state: "error", message: body.error || "Something went wrong. Please try again." });
     } catch {
       setStatus({ state: "error", message: "Something went wrong. Please check your connection and try again." });

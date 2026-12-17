@@ -1,0 +1,66 @@
+/**
+ * Google Analytics 4 helpers.
+ *
+ * GA only loads when NEXT_PUBLIC_GA_MEASUREMENT_ID is set and, when the consent
+ * banner is on, only after the visitor accepts analytics cookies.
+ */
+
+export const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "";
+
+/** Set NEXT_PUBLIC_GA_CONSENT=off to load GA without asking first. */
+export const CONSENT_REQUIRED = process.env.NEXT_PUBLIC_GA_CONSENT !== "off";
+
+export const CONSENT_KEY = "atw-analytics-consent";
+export const CONSENT_EVENT = "atw:consent-change";
+export const OPEN_SETTINGS_EVENT = "atw:open-cookie-settings";
+
+export type Consent = "granted" | "denied" | null;
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
+  }
+}
+
+export function readConsent(): Consent {
+  if (typeof window === "undefined") return null;
+  try {
+    const v = window.localStorage.getItem(CONSENT_KEY);
+    return v === "granted" || v === "denied" ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeConsent(value: "granted" | "denied") {
+  try {
+    window.localStorage.setItem(CONSENT_KEY, value);
+  } catch {
+    /* storage blocked: the choice lasts for this page only */
+  }
+  if (value === "denied") clearGaCookies();
+  window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: value }));
+}
+
+/** Removes the _ga cookies GA set, for when someone withdraws consent. */
+function clearGaCookies() {
+  const host = window.location.hostname;
+  const domains = ["", host, `.${host}`, `.${host.replace(/^www\./, "")}`];
+  for (const name of document.cookie.split(";").map((c) => c.split("=")[0].trim())) {
+    if (!name.startsWith("_ga")) continue;
+    for (const d of domains) {
+      document.cookie = `${name}=; Max-Age=0; path=/${d ? `; domain=${d}` : ""}`;
+    }
+  }
+}
+
+/** Sends a GA4 event. Does nothing if GA isn't loaded (no ID, or no consent). */
+export function trackEvent(name: string, params: Record<string, unknown> = {}) {
+  if (typeof window === "undefined" || typeof window.gtag !== "function") return;
+  window.gtag("event", name, params);
+}
+
+export function openCookieSettings() {
+  window.dispatchEvent(new Event(OPEN_SETTINGS_EVENT));
+}

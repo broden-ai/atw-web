@@ -47,6 +47,7 @@ export default function Contact() {
             <div className="mt-6">
               <AjaxForm
                 endpoint="/api/contact"
+                analyticsName="contact"
                 submitLabel="Send message"
                 success={
                   <>
